@@ -34,6 +34,13 @@ public class FirePatterns : MonoBehaviour
         return Vector2.down;
 
     }
-    
-    
+
+    public Vector2 AimAtPlayer(int bulletCount,Transform playerTransform, Transform myTransform)
+    {
+        Vector2 direction = (playerTransform.position - myTransform.position).normalized;
+
+        return direction;
+    }
+
+
 }

@@ -12,7 +12,6 @@ public class Projectile : MonoBehaviour
     {
         direction = _direction.normalized;
 
-        Debug.Log("Bullet direction: " + direction);
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
@@ -33,17 +32,31 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (gameObject.CompareTag("Enemy"))
         {
-            Enemy enemy =
-                other.GetComponent<Enemy>();
-
-            if (enemy != null)
+            if (other.CompareTag("Player"))
             {
-                enemy.TakeDamage(1f);
-            }
+                Player player = other.gameObject.GetComponent<Player>();
+                player.takeDamage(damage);
+                gameObject.SetActive(false);
 
-            gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            if (other.CompareTag("Enemy"))
+            {
+                Enemy enemy =
+                    other.GetComponent<Enemy>();
+
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(1f);
+                }
+
+                gameObject.SetActive(false);
+            }
+            
         }
 
     }

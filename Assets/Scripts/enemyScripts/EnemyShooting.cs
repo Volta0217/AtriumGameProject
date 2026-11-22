@@ -7,10 +7,10 @@ public class EnemyShooting : MonoBehaviour
     public int bulletCount;
     public float fireRate;
     public float currentFireRate;
-
+    public Transform playerTransform;
     private void Start()
     {
-
+        playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
 
     }
 
@@ -39,7 +39,7 @@ public class EnemyShooting : MonoBehaviour
                 firePoint.position,
                 Quaternion.identity
             );
-            Vector2 direction = FirePatterns.instance.BasicShotPattern(i);
+            Vector2 direction = FirePatterns.instance.AimAtPlayer(i, playerTransform, transform);
             Projectile projectile = item.GetComponent<Projectile>();
             projectile.Initialise(direction);
         }

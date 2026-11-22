@@ -22,15 +22,12 @@ public class Player : MonoBehaviour
 
     public void die()
     {
+        Time.timeScale = 0;
     }
 
     public void takeDamage(float damage)
     {
+  
         health -= damage;
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        
     }
 }

@@ -17,10 +17,11 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector2 movement = Vector2.down * speed;
+        /*Vector2 movement = Vector2.down * speed;
         
         rb.MovePosition(
             rb.position + movement * Time.fixedDeltaTime);
+        */
     }
 
     public void TakeDamage(float damage)
