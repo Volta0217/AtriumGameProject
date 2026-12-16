@@ -1,21 +1,32 @@
-using System.Collections;
+
 using UnityEngine;
 
 public class EnemyFlightPath : MonoBehaviour
 {
-        [Header("Vertical Entry")]
-    [SerializeField] private float entryDistance = 3f;
+    public enum ExitSide
+    {
+        Left,
+        Right
+    }
+
+    [Header("Exit Direction")]
+    [SerializeField] private ExitSide exitSide = ExitSide.Right;
+
+    [Header("Vertical Entry")]
+    [SerializeField] private float entryDistance = 5f;
     [SerializeField] private float entrySpeed = 3f;
 
     [Header("Pause")]
     [SerializeField] private float waitTime = 1f;
 
     [Header("Curved Exit")]
-    [SerializeField] private Vector2 exitOffset = new Vector2(8f, 8f);
     [SerializeField] private float exitDuration = 3f;
+    [SerializeField] private float exitHorizontalDistance = 8f;
+    [SerializeField] private float exitVerticalDistance = 8f;
 
-    [SerializeField] private Vector2 firstControlPoint = new Vector2(2f, 0f);
-    [SerializeField] private Vector2 secondControlPoint = new Vector2(-1.5f, -3f);
+    [SerializeField] private float horizontalCurve = 3f;
+    [SerializeField] private float verticalCurve = 4f;
+    [SerializeField] private float exitVariation = 1.5f;
 
     private enum FlightState
     {
@@ -26,7 +37,6 @@ public class EnemyFlightPath : MonoBehaviour
 
     private FlightState state;
 
-    private Vector3 entryStart;
     private Vector3 entryEnd;
 
     private Vector3 p0;
@@ -36,10 +46,12 @@ public class EnemyFlightPath : MonoBehaviour
 
     private float timer;
 
-    private void start()
+    private void OnEnable()
     {
-        entryStart = transform.position;
-        entryEnd = entryStart + Vector3.down * entryDistance;
+        Vector3 entryStart = transform.position;
+
+        entryEnd = entryStart +
+                   Vector3.down * entryDistance;
 
         state = FlightState.Entering;
         timer = 0f;
@@ -74,6 +86,7 @@ public class EnemyFlightPath : MonoBehaviour
         if (Vector3.Distance(transform.position, entryEnd) < 0.01f)
         {
             transform.position = entryEnd;
+
             state = FlightState.Waiting;
             timer = 0f;
         }
@@ -91,14 +104,30 @@ public class EnemyFlightPath : MonoBehaviour
 
     private void StartExitCurve()
     {
+        float direction = exitSide == ExitSide.Right ? 1f : -1f;
+
         p0 = transform.position;
-        p3 = p0 + (Vector3)exitOffset;
 
-        // Controls the initial direction of the curve.
-        p1 = p0 + (Vector3)firstControlPoint;
+        float variation = Random.Range(-exitVariation, exitVariation);
 
-        // Controls how the curve bends towards its exit.
-        p2 = p3 + (Vector3)secondControlPoint;
+        p3 = p0 + new Vector3(
+            direction * (exitHorizontalDistance + variation),
+            exitVerticalDistance,
+            0f);
+
+        // Initial horizontal movement
+        p1 = p0 + new Vector3(
+            direction * horizontalCurve,
+            0f,
+            0f
+        );
+
+        // Controls the final upward turn
+        p2 = p3 + new Vector3(
+            -direction * 2f,
+            -verticalCurve,
+            0f
+        );
 
         state = FlightState.Exiting;
         timer = 0f;
@@ -109,8 +138,6 @@ public class EnemyFlightPath : MonoBehaviour
         timer += Time.deltaTime;
 
         float t = Mathf.Clamp01(timer / exitDuration);
-
-        // Cubic Bezier curve.
         float u = 1f - t;
 
         Vector3 position =
@@ -123,7 +150,7 @@ public class EnemyFlightPath : MonoBehaviour
 
         if (t >= 1f)
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 }

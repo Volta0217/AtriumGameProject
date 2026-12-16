@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2644477502530372437}
   - component: {fileID: 1124933460720265823}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: enemyBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 977154164108332324}
   - component: {fileID: 1451153037506760823}
   - component: {fileID: 3660282290063558025}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyProjectile
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -137,9 +137,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3de4ded4fb967c4d806babf4d90d0cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  speed: 4
+  speed: 2
   damage: 1
-  lifetime: 4
+  lifetime: 7
 --- !u!61 &3660282290063558025
 BoxCollider2D:
   m_ObjectHideFlags: 0
